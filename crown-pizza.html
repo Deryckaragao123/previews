@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menu | Crown Pizza · Waterford, CT</title>
+<meta name="description" content="Crown Pizza menu: pizza, gourmet pies, grinders, calzones, salads, pasta and dinners. 430 Boston Post Road, Waterford, CT. Call 860-447-0596.">
+<meta name="theme-color" content="#B71C2B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#B71C2B; --red-dark:#8E1420; --red-soft:#FBE9E7;
+    --ink:#1B1714; --muted:#6F655C; --line:#ECE4DA;
+    --cream:#FBF7F0; --card:#FFFFFF; --tan:#8C7A66;
+    --radius:16px;
+    --safe-b: env(safe-area-inset-bottom, 0px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--cream);color:var(--ink);
+       line-height:1.4;padding-bottom:calc(84px + var(--safe-b));-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:640px;margin:0 auto}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;overflow:hidden;color:#fff;text-align:center;padding:34px 20px 26px;
+        background:repeating-linear-gradient(90deg,var(--red) 0 34px,var(--red-dark) 34px 68px)}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,8,8,.15),rgba(20,8,8,.55))}
+  .hero > *{position:relative;z-index:1}
+  .badge{width:118px;height:118px;margin:0 auto 14px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.35))}
+  .hero h1{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:44px;line-height:1;letter-spacing:.3px}
+  .hero p.sub{margin-top:8px;font-size:15px;opacity:.92}
+  .meta{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .meta span{font-size:12.5px;font-weight:600;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+             padding:6px 11px;border-radius:999px;backdrop-filter:blur(4px)}
+  .hero-ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:14px;
+       font-weight:700;font-size:15.5px;transition:transform .12s}
+  .btn:active{transform:scale(.97)}
+  .btn svg{width:19px;height:19px;flex:none}
+  .btn-light{background:#fff;color:var(--red)}
+  .btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+  .btn-wide{grid-column:1/-1}
+
+  /* ---------- STICKY NAV ---------- */
+  .nav{position:sticky;top:0;z-index:20;background:rgba(251,247,240,.94);backdrop-filter:saturate(1.4) blur(10px);
+       -webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+  .search{padding:12px 16px 4px}
+  .search label{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;
+                padding:0 14px;min-height:46px}
+  .search svg{width:18px;height:18px;color:var(--muted);flex:none}
+  .search input{border:0;outline:0;background:transparent;font:inherit;font-size:16px;width:100%;color:var(--ink)}
+  .search input::placeholder{color:#A39A90}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 12px;scrollbar-width:none;scroll-snap-type:x proximity}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;scroll-snap-align:start;font-size:14px;font-weight:600;color:var(--ink);background:#fff;
+        border:1px solid var(--line);padding:9px 15px;border-radius:999px;white-space:nowrap;transition:background .15s,color .15s}
+  .chip.active{background:var(--red);border-color:var(--red);color:#fff}
+
+  /* ---------- SIGNATURES ---------- */
+  .sig{padding:22px 0 4px}
+  .sig h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:24px;padding:0 16px 12px}
+  .sig-row{display:flex;gap:12px;overflow-x:auto;padding:0 16px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .sig-row::-webkit-scrollbar{display:none}
+  .sig-card{flex:0 0 78%;scroll-snap-align:start;border-radius:var(--radius);padding:16px;color:#fff;position:relative;overflow:hidden;min-height:148px;
+            display:flex;flex-direction:column;justify-content:flex-end;background:var(--ink)}
+  .sig-card.r{background:linear-gradient(140deg,var(--red),var(--red-dark))}
+  .sig-card.t{background:linear-gradient(140deg,#9A876F,#5E4F3F)}
+  .sig-card .ic{position:absolute;right:-14px;top:-14px;width:96px;opacity:.14}
+  .sig-card small{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;opacity:.8}
+  .sig-card b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:22px;line-height:1.1;margin:4px 0}
+  .sig-card p{font-size:13px;opacity:.88}
+  .sig-card .pr{margin-top:8px;font-weight:800;font-size:15px}
+
+  /* ---------- SECTIONS ---------- */
+  main{padding:8px 0 10px}
+  section{padding:26px 16px 4px;scroll-margin-top:122px}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:4px}
+  .sec-head h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:28px;line-height:1.05}
+  .sec-head h2::before{content:"";display:block;width:28px;height:4px;border-radius:2px;background:var(--red);margin-bottom:8px}
+  .note{font-size:13.5px;color:var(--muted);margin:6px 0 12px}
+  .note strong{color:var(--ink)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:12px}
+  .sub-h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#FCFAF6;border-bottom:1px solid var(--line)}
+  .sub-h b{font-size:13px;letter-spacing:1.3px;text-transform:uppercase;color:var(--red)}
+  .sub-h span{font-size:12px;color:var(--muted)}
+  .cols{display:flex;gap:6px}
+  .cols i{font-style:normal;width:62px;text-align:center;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+  .item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line)}
+  .item:last-child{border-bottom:0}
+  .item .nm{font-weight:650;font-size:15.5px;font-weight:600}
+  .item .ds{font-size:13px;color:var(--muted);margin-top:2px}
+  .item .tag{display:inline-block;font-size:10.5px;font-weight:700;color:var(--red);background:var(--red-soft);
+             border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:2px;text-transform:uppercase;letter-spacing:.4px}
+  .prices{display:flex;gap:6px;flex:none}
+  .prices em{font-style:normal;width:62px;text-align:center;font-weight:700;font-size:14.5px;
+             background:#F6F1EA;border-radius:9px;padding:6px 0;font-variant-numeric:tabular-nums}
+  .prices em.solo{width:auto;padding:6px 10px}
+  .prices em.na{color:#C9BFB4;background:transparent}
+  .ast{color:var(--red);font-weight:800}
+
+  .toppings{padding:14px 16px 16px}
+  .toppings b{display:block;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .tp{display:flex;flex-wrap:wrap;gap:6px}
+  .tp span{font-size:13px;background:var(--red-soft);color:var(--red-dark);padding:5px 10px;border-radius:999px;font-weight:500}
+
+  .banner{border-radius:var(--radius);padding:14px 16px;font-size:13.5px;margin-bottom:12px;display:flex;gap:10px;align-items:flex-start}
+  .banner svg{width:18px;height:18px;flex:none;margin-top:1px}
+  .banner.red{background:var(--red);color:#fff}
+  .banner.soft{background:var(--red-soft);color:var(--red-dark)}
+
+  .promo{display:flex;align-items:center;gap:14px;background:var(--ink);color:#fff;border-radius:var(--radius);padding:18px;margin:8px 0 12px}
+  .promo .gar{width:58px;height:58px;flex:none}
+  .promo small{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;opacity:.7;font-weight:700}
+  .promo b{display:block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:21px;line-height:1.1;margin:2px 0 4px}
+  .promo p{font-size:13px;opacity:.8}
+  .promo .pp{margin-left:auto;text-align:right;font-weight:800;font-size:20px;white-space:nowrap}
+  .promo .pp span{display:block;font-size:11px;font-weight:600;opacity:.65}
+
+  .empty{display:none;text-align:center;color:var(--muted);padding:40px 20px}
+  .empty.show{display:block}
+
+  /* ---------- FOOTER ---------- */
+  footer{margin-top:20px;padding:28px 20px 30px;background:var(--ink);color:#EDE6DD;text-align:center}
+  footer h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:26px;color:#fff}
+  footer .ph{display:block;font-size:26px;font-weight:800;color:#fff;margin:10px 0 4px}
+  footer address{font-style:normal;font-size:14.5px;opacity:.8}
+  footer .links{display:flex;justify-content:center;gap:18px;margin-top:14px;font-size:14px;font-weight:600}
+  footer .links a{border-bottom:1.5px solid rgba(255,255,255,.35);padding-bottom:2px}
+  .legal{font-size:11.5px;opacity:.55;margin-top:20px;line-height:1.5;text-align:left}
+  .credit{font-size:11px;opacity:.4;margin-top:18px;letter-spacing:.4px}
+
+  /* ---------- BOTTOM BAR ---------- */
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + var(--safe-b));
+       background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+       border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(0,0,0,.06)}
+  .bar .wrap{display:grid;grid-template-columns:1fr 1.35fr;gap:10px}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-out{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+  .top{position:fixed;right:14px;bottom:calc(86px + var(--safe-b));z-index:29;width:44px;height:44px;border-radius:50%;
+       background:var(--ink);color:#fff;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .2s;border:0}
+  .top.show{display:none}
+  .top svg{width:20px;height:20px}
+  mark{background:#FFE58A;color:inherit;border-radius:3px;padding:0 1px}
+
+  .ribbon{background:var(--ink);color:#fff;text-align:center;font-size:11.5px;font-weight:700;letter-spacing:1.2px;padding:8px 10px}
+  .card.locked{position:relative}
+  .blur{filter:blur(5px);user-select:none;pointer-events:none;opacity:.75}
+  .ph{height:13px;border-radius:6px;background:#3a332d}
+  .ph.sm{height:10px;margin-top:7px;background:#B9AEA3}
+  .lock-over{position:absolute;inset:44px 0 0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.55))}
+  .lock-pill{display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;font-size:13.5px;font-weight:700;padding:10px 16px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+  .lock-pill svg,.lk svg,.chip svg{width:14px;height:14px;flex:none}
+  .lk{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+  .sec-head .lk svg{width:20px;height:20px;color:#B9AEA3}
+  section[data-locked] .sec-head h2{color:#5a514a}
+  .chip{display:inline-flex;align-items:center;gap:6px}
+  .chip.is-locked{color:var(--muted)}
+  .chip.is-locked.active{color:#fff}
+  .bl{filter:blur(5px);user-select:none}
+  .unlock{margin:30px 16px 6px;padding:22px 20px;border-radius:var(--radius);background:linear-gradient(140deg,var(--red),var(--red-dark));color:#fff;text-align:center}
+  .unlock > svg{width:30px;height:30px;margin-bottom:8px}
+  .unlock > b{display:block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:25px}
+  .unlock p{font-size:14px;opacity:.9;margin-top:6px}
+  .unlock .count{display:flex;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .unlock .count span{background:rgba(255,255,255,.16);border-radius:10px;padding:7px 11px;font-size:12.5px}
+</style>
+</head>
+<body>
+
+<div class="ribbon">PREVIEW · Mobile menu concept for Crown Pizza</div>
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <svg class="badge" viewBox="0 0 200 200" aria-hidden="true">
+    <defs><path id="arc" d="M 38 100 A 62 62 0 0 1 162 100"/></defs>
+    <circle cx="100" cy="100" r="96" fill="#9A1A22"/>
+    <circle cx="100" cy="100" r="86" fill="#fff"/>
+    <circle cx="100" cy="100" r="80" fill="#151210"/>
+    <text font-family="Inter,Arial,sans-serif" font-weight="800" font-size="21" letter-spacing="4" fill="#fff">
+      <textPath href="#arc" startOffset="50%" text-anchor="middle">CROWN PIZZA</textPath>
+    </text>
+    <g fill="#9C8A74">
+      <path d="M52 118 L60 88 L80 108 L100 72 L120 108 L140 88 L148 118 Q100 104 52 118 Z"/>
+      <path d="M54 126 Q100 112 146 126 L144 138 Q100 126 56 138 Z"/>
+      <circle cx="60" cy="86" r="7"/><circle cx="100" cy="68" r="8"/><circle cx="140" cy="86" r="7"/>
+      <circle cx="80" cy="99" r="5.5"/><circle cx="120" cy="99" r="5.5"/>
+    </g>
+  </svg>
+  <h1>Crown Pizza</h1>
+  <p class="sub">Pizza, grinders &amp; more in Waterford, CT</p>
+  <div class="meta">
+    <span>🍕 Pizza · Grinders · Pasta</span>
+    <span>📍 430 Boston Post Rd</span>
+  </div>
+  <div class="hero-ctas wrap">
+    <a class="btn btn-light" href="tel:+18604470596">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+      Call to order
+    </a>
+    <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&destination=430+Boston+Post+Road+Waterford+CT+06385" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+      Directions
+    </a>
+  </div>
+</header>
+
+<!-- ===== STICKY NAV ===== -->
+<nav class="nav" aria-label="Menu categories">
+  <div class="wrap">
+    <div class="search">
+      <label>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search menu (parm, calzone…)" autocomplete="off" aria-label="Search the menu">
+      </label>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <!-- ===== SIGNATURES ===== -->
+  <div class="sig" id="sig">
+    <h2>Crown signatures</h2>
+    <div class="sig-row">
+      <a class="sig-card r" href="#grinders">
+        <svg class="ic" viewBox="0 0 100 100" fill="#fff"><path d="M10 70 L18 30 L36 52 L50 20 L64 52 L82 30 L90 70 Z"/></svg>
+        <small>Hot grinder</small>
+        <b>Crown Special</b>
+        <p class="bl">Xxxxxx xxxxxxx, xxxxx, xxxx, xxxxxxx</p>
+        <div class="pr bl">$00.00 small · $00.00 large</div>
+      </a>
+      <a class="sig-card" href="#salads">
+        <svg class="ic" viewBox="0 0 100 100" fill="#fff"><path d="M10 70 L18 30 L36 52 L50 20 L64 52 L82 30 L90 70 Z"/></svg>
+        <small>Salad</small>
+        <b>The Crown Salad</b>
+        <p class="bl">Xxxxxx xxxxxxx xxxxxxx xxxx xxxxx</p>
+        <div class="pr bl">$00.00 small · $00.00 large</div>
+      </a>
+      <a class="sig-card t" href="#gourmet">
+        <svg class="ic" viewBox="0 0 100 100" fill="#fff"><path d="M10 70 L18 30 L36 52 L50 20 L64 52 L82 30 L90 70 Z"/></svg>
+        <small>Gourmet pizza</small>
+        <b>The Godfather</b>
+        <p>Roasted red peppers, sliced sausage, sautéed onions, fresh garlic &amp; balsamic glaze</p>
+        <div class="pr">$17.50 small · $23.50 large</div>
+      </a>
+    </div>
+  </div>
+
+  <main id="menu"></main>
+  <div class="empty" id="empty">No match for “<span id="qv"></span>” in this preview.<br>The full version searches the entire menu. Or call <a href="tel:+18604470596"><b>860-447-0596</b></a>.</div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <h3>Crown Pizza</h3>
+    <a class="ph" href="tel:+18604470596">860-447-0596</a>
+    <address>430 Boston Post Road<br>Waterford, CT 06385</address>
+    <div class="links">
+      <a href="tel:+18604470596">Call</a>
+      <a href="https://www.google.com/maps/dir/?api=1&destination=430+Boston+Post+Road+Waterford+CT+06385" target="_blank" rel="noopener">Get directions</a>
+      <a href="#" onclick="scrollTo({top:0,behavior:'smooth'});return false">Back to top</a>
+    </div>
+    <p class="legal">
+      <b>*</b> Consuming raw or undercooked meats, poultry, seafood or eggs may increase your risk of food-borne illness, especially if you have certain medical conditions.<br><br>
+      <b>Food allergy?</b> Any of our products may contain or may have come in contact with food allergens, including eggs, fish, milk, peanuts, sesame, shellfish, soy, tree nuts and wheat. Before placing your order, please let us know if a person in your party has a food allergy.<br><br>
+      Prices and availability subject to change.
+    </p>
+    <p class="credit">Menu page by IBIA · @ibia.edits</p>
+  </div>
+</footer>
+
+<!-- ===== BOTTOM BAR ===== -->
+<div class="bar">
+  <div class="wrap">
+    <a class="btn btn-out" href="tel:+18604470596">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+      Call
+    </a>
+    <!-- TODO: replace href with Crown Pizza's exact DoorDash store link -->
+    <a class="btn btn-red" id="dd" href="https://www.doordash.com/search/store/crown%20pizza%20waterford/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 9.3A5 5 0 0 0 18.6 6H1.4a.4.4 0 0 0-.3.7l3.1 3.1c.3.3.7.5 1.1.5h13.2a1.6 1.6 0 0 1 0 3.2H9.4a.4.4 0 0 0-.3.7l3.1 3.1c.3.3.7.5 1.1.5h3.4c4.2 0 7.3-4.5 6.3-8.5z"/></svg>
+      Order on DoorDash
+    </a>
+  </div>
+</div>
+<button class="top" id="top" aria-label="Back to top" onclick="scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>
+</button>
+
+<script>
+/* ============ MENU DATA (transcribed from Crown Pizza's printed menu) ============ */
+const TOPPINGS = ["Anchovy","Bacon","Banana Pepper","Black Olives","Broccoli","Chicken","Eggplant","Extra Cheese","Feta Cheese","Gorgonzola","Green Pepper","Ham","Hamburger","Meatball","Mushroom","Onions","Pepperoni","Pineapple","Ricotta","Roasted Garlic","Salami","Sausage","Spinach"];
+
+// p = prices array; cols = column labels for the block
+const MENU = [
+ {id:"pizza", chip:"Pizza", title:"Pizza", blocks:[
+   {cols:['Sm 10"','Lg 14"'], items:[
+     {n:"Mozzarella Cheese", p:[12,15]},
+     {n:"1 Topping", p:[14.5,18.5]},
+     {n:"2 Toppings", d:"Choose any 2 toppings", p:[15.5,19.5]},
+     {n:"3 Toppings", d:"Choose any 3 toppings", p:[16.5,20.5]},
+     {n:"Specialty", d:"Choose any 4 or more toppings", p:[17.5,23.5]},
+   ], toppings:true}
+ ]},
+ {id:"gourmet", chip:"Gourmet", title:"Gourmet Pizza", note:"Every gourmet pie: <strong>Small $17.50 · Large $23.50</strong>", blocks:[
+   {items:[
+     {n:"Beef Taco", d:"Seasoned beef, sour cream, tomato, olives, lettuce, jalapeños & chips"},
+     {n:"Chicken Taco", d:"Seasoned chicken, sour cream, tomato, olives, lettuce, jalapeños & chips"},
+     {n:"Mac N' Cheese", d:"White pizza"},
+     {n:"Meat Lovers", d:"Ham, pepperoni, sausage, hamburger, bacon"},
+     {n:"Veggie Special", d:"Onion, pepper, tomato, broccoli, olives, mushroom"},
+   ]},
+   {locked:15, head:"More pies & gluten-free"}
+ ]},
+ {id:"sheet", chip:"Sheet Pizza", title:"Sheet Pizza", locked:true, blocks:[{locked:4}]},
+ {id:"calzones", chip:"Calzones", title:"Calzones", locked:true, blocks:[{locked:4}]},
+ {id:"grinders", chip:"Grinders", title:"Grinders", locked:true, blocks:[{locked:10, head:"Cold", cols:2},{locked:15, head:"Hot", cols:2}]},
+ {id:"sandwiches", chip:"Sandwiches", title:"Sandwiches", locked:true, blocks:[{locked:8, cols:2}]},
+ {id:"clubs", chip:"Clubs", title:"Triple Decker Clubs", locked:true, blocks:[{locked:8}]},
+ {id:"appetizers", chip:"Appetizers", title:"Appetizers", locked:true, blocks:[{locked:13}]},
+ {id:"soup", chip:"Soup", title:"Soup", locked:true, blocks:[{locked:2, cols:3}]},
+ {id:"salads", chip:"Salads", title:"Salads", locked:true, blocks:[{locked:13, cols:2},{locked:3, head:"Dressings"}]},
+ {id:"pasta", chip:"Pasta", title:"Pasta Dinners", locked:true, blocks:[{locked:12},{locked:5, head:"Pasta sides"}]},
+ {id:"dinners", chip:"Dinners", title:"Chicken & Seafood Dinners", locked:true, blocks:[{locked:3, head:"Chicken"},{locked:4, head:"Seafood"}]},
+ {id:"healthy", chip:"Healthy", title:"Healthy Options", locked:true, blocks:[{locked:3}]},
+];
+
+/* ============ RENDER ============ */
+const $ = s => document.querySelector(s);
+const money = v => v==null ? "—" : "$"+v.toFixed(2);
+const esc = s => s.replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const lockSVG = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2zm-7-2a2 2 0 1 1 4 0v2h-4V7z"/></svg>`;
+const garlicSVG = `<svg class="gar" viewBox="0 0 64 64"><path d="M32 6c-2 6-3 9-8 12-9 6-16 13-16 24 0 10 10 16 24 16s24-6 24-16c0-11-7-18-16-24-5-3-6-6-8-12z" fill="#F4EDE3"/><path d="M32 18c-4 8-6 20-4 38M32 18c4 8 6 20 4 38M24 22c-6 8-8 20-4 32M40 22c6 8 8 20 4 32" stroke="#D9C9B4" stroke-width="2" fill="none"/><path d="M32 6c-1 3-1 6 0 9 1-3 1-6 0-9z" fill="#C9B79F"/></svg>`;
+
+let html = "", firstLock = true;
+MENU.forEach(sec=>{
+  if(sec.locked && firstLock){
+    firstLock = false;
+    html += `<div class="unlock" id="unlock">${lockSVG}<b>You're viewing a preview</b>
+      <p>The full version includes the complete Crown Pizza menu — every section, item and price, searchable and built for phones.</p>
+      <div class="count"><span><b>13</b> sections</span><span><b>130+</b> items</span><span><b>1</b> tap to call</span></div></div>`;
+  }
+  html += `<section id="${sec.id}" data-sec ${sec.locked?'data-locked':''}><div class="sec-head"><h2>${sec.title}</h2>${sec.locked?`<span class="lk">${lockSVG}</span>`:""}</div>`;
+  if(sec.note) html += `<p class="note">${sec.note}</p>`;
+  if(sec.banner) html += `<div class="banner red"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><span>${sec.banner}</span></div>`;
+  sec.blocks.forEach(b=>{
+    if(b.locked){
+      const n = b.locked, nc = b.cols||1, show = Math.min(n,4);
+      let rows = "";
+      for(let k=0;k<show;k++){
+        const w1 = 38+((k*37+n*13)%40), w2 = 30+((k*53+n*7)%45);
+        rows += `<div class="item"><div style="flex:1"><div class="ph" style="width:${w1}%"></div>${k%2?`<div class="ph sm" style="width:${w2}%"></div>`:""}</div>
+          <div class="prices">${Array.from({length:nc}).map(()=>`<em class="${nc>1?'':'solo'}">$00.00</em>`).join("")}</div></div>`;
+      }
+      html += `<div class="card locked" data-block>
+        <div class="sub-h"><div>${b.head?`<b>${b.head}</b> `:""}<span>${n} items</span></div><span class="lk">${lockSVG}Locked</span></div>
+        <div class="blur">${rows}</div>
+        <div class="lock-over"><div class="lock-pill">${lockSVG}<span>Available in the full version</span></div></div>
+      </div>`;
+      return;
+    }
+    if(b.promo){
+      html += `<div class="promo" data-item data-text="house creamy garlic dressing take it with you 16oz dipping">${garlicSVG}
+        <div><small>Love our dressing?</small><b>Take home our House Creamy Garlic</b><p>Great for dipping veggies, pizza crust, fries &amp; more</p></div>
+        <div class="pp">$7.99<span>16 oz</span></div></div>`;
+      return;
+    }
+    html += `<div class="card" data-block>`;
+    if(b.head || b.cols){
+      html += `<div class="sub-h"><div>${b.head?`<b>${b.head}</b>`:""}${b.sub?` <span>· ${b.sub}</span>`:""}</div>`;
+      if(b.cols) html += `<div class="cols">${b.cols.map(c=>`<i>${c}</i>`).join("")}</div>`;
+      html += `</div>`;
+    }
+    b.items.forEach(it=>{
+      const text = (it.n+" "+(it.d||"")+" "+sec.title+" "+(b.head||"")).toLowerCase();
+      let prices = "";
+      if(it.p){
+        if(it.solo) prices = `<em class="solo">${money(it.p[0])}</em>`;
+        else prices = it.p.map(v=>`<em class="${b.cols?'':'solo'} ${v==null?'na':''}">${money(v)}</em>`).join("");
+      }
+      html += `<div class="item" data-item data-text="${esc(text)}">
+        <div><div class="nm"><span class="t">${esc(it.n)}</span>${it.a?'<span class="ast">*</span>':''}${it.t?`<span class="tag">${it.t}</span>`:''}</div>
+        ${it.d?`<div class="ds">${esc(it.d)}</div>`:""}</div>
+        <div class="prices">${prices}</div></div>`;
+    });
+    if(b.toppings){
+      html += `<div class="toppings" data-item data-text="toppings ${TOPPINGS.join(' ').toLowerCase()}"><b>Toppings</b><div class="tp">${TOPPINGS.map(t=>`<span>${t}</span>`).join("")}</div></div>`;
+    }
+    html += `</div>`;
+  });
+  html += `</section>`;
+});
+$("#menu").innerHTML = html;
+
+/* chips */
+$("#chips").innerHTML = MENU.map(s=>`<a class="chip ${s.locked?'is-locked':''}" href="#${s.id}" data-for="${s.id}">${s.locked?lockSVG:""}${s.chip}</a>`).join("");
+const chips = [...document.querySelectorAll(".chip")];
+function setActive(id){
+  chips.forEach(c=>{
+    const on = c.dataset.for===id;
+    if(on && !c.classList.contains("active")){
+      c.classList.add("active");
+      const box = $("#chips");
+      box.scrollTo({left: c.offsetLeft - box.clientWidth/2 + c.clientWidth/2, behavior:"smooth"});
+    } else if(!on) c.classList.remove("active");
+  });
+}
+/* scroll spy */
+const secs = [...document.querySelectorAll("[data-sec]")];
+function spy(){
+  const y = 140;
+  let cur = null;
+  for(const s of secs){ if(s.style.display==="none") continue; if(s.getBoundingClientRect().top - y <= 0) cur = s.id; }
+  if(!cur){ const f = secs.find(s=>s.style.display!=="none"); cur = f && f.id; }
+  if(window.scrollY < 200) cur = null;
+  setActive(cur);
+  $("#top").classList.toggle("show", window.scrollY > 900);
+}
+addEventListener("scroll", spy, {passive:true}); spy();
+
+/* search */
+const items = [...document.querySelectorAll("[data-item]")];
+$("#q").addEventListener("input", e=>{
+  const q = e.target.value.trim().toLowerCase();
+  items.forEach(it=>{
+    const show = !q || it.dataset.text.includes(q);
+    it.style.display = show ? "" : "none";
+    const t = it.querySelector(".t");
+    if(t){
+      const raw = t.textContent;
+      if(q && show){
+        const i = raw.toLowerCase().indexOf(q);
+        t.innerHTML = i>-1 ? esc(raw.slice(0,i))+"<mark>"+esc(raw.slice(i,i+q.length))+"</mark>"+esc(raw.slice(i+q.length)) : esc(raw);
+      } else t.textContent = raw;
+    }
+  });
+  document.querySelectorAll("[data-block]").forEach(b=>{
+    if(b.classList.contains("locked")){ b.style.display = q ? "none" : ""; return; }
+    b.style.display = [...b.querySelectorAll("[data-item]")].some(i=>i.style.display!=="none") ? "" : "none";
+  });
+  let any = false;
+  $("#unlock").style.display = q ? "none" : "";
+  secs.forEach(s=>{
+    const vis = !q ? true : [...s.querySelectorAll("[data-item]")].some(i=>i.style.display!=="none");
+    s.style.display = vis ? "" : "none"; any = any || vis;
+  });
+  $("#sig").style.display = q ? "none" : "";
+  $("#qv").textContent = e.target.value;
+  $("#empty").classList.toggle("show", !any);
+  spy();
+});
+</script>
+</body>
+</html>
