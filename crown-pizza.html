@@ -20,7 +20,7 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--cream);color:var(--ink);
-       line-height:1.4;padding-bottom:calc(84px + var(--safe-b));-webkit-font-smoothing:antialiased}
+       line-height:1.4;-webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none}
   .wrap{max-width:640px;margin:0 auto}
 
@@ -31,11 +31,11 @@
   .hero > *{position:relative;z-index:1}
   .badge{width:118px;height:118px;margin:0 auto 14px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.35))}
   .hero h1{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:44px;line-height:1;letter-spacing:.3px}
-  .hero p.sub{margin-top:8px;font-size:15px;opacity:.92}
-  .meta{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .hero p.sub{margin-top:8px;font-size:15px;opacity:.92;text-wrap:balance}
+  .meta{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px}
   .meta span{font-size:12.5px;font-weight:600;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
              padding:6px 11px;border-radius:999px;backdrop-filter:blur(4px)}
-  .hero-ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+  .hero-ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
   .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:14px;
        font-weight:700;font-size:15.5px;transition:transform .12s}
   .btn:active{transform:scale(.97)}
@@ -56,7 +56,7 @@
   .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 12px;scrollbar-width:none;scroll-snap-type:x proximity}
   .chips::-webkit-scrollbar{display:none}
   .chip{flex:none;scroll-snap-align:start;font-size:14px;font-weight:600;color:var(--ink);background:#fff;
-        border:1px solid var(--line);padding:9px 15px;border-radius:999px;white-space:nowrap;transition:background .15s,color .15s}
+        border:1px solid var(--line);padding:11px 16px;border-radius:999px;white-space:nowrap;transition:background .15s,color .15s}
   .chip.active{background:var(--red);border-color:var(--red);color:#fff}
 
   /* ---------- SIGNATURES ---------- */
@@ -68,7 +68,7 @@
             display:flex;flex-direction:column;justify-content:flex-end;background:var(--ink)}
   .sig-card.r{background:linear-gradient(140deg,var(--red),var(--red-dark))}
   .sig-card.t{background:linear-gradient(140deg,#9A876F,#5E4F3F)}
-  .sig-card .ic{position:absolute;right:-14px;top:-14px;width:96px;opacity:.14}
+  .sig-card .ic{position:absolute;right:14px;top:14px;width:78px;opacity:.14;transform:rotate(12deg)}
   .sig-card small{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;opacity:.8}
   .sig-card b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:22px;line-height:1.1;margin:4px 0}
   .sig-card p{font-size:13px;opacity:.88}
@@ -76,9 +76,10 @@
 
   /* ---------- SECTIONS ---------- */
   main{padding:8px 0 10px}
-  section{padding:26px 16px 4px;scroll-margin-top:122px}
-  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:4px}
-  .sec-head h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:28px;line-height:1.05}
+  section{padding:26px 16px 4px;scroll-margin-top:146px}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .sec-head + .note{margin-top:-4px}
+  .sec-head h2{text-wrap:balance;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:28px;line-height:1.05}
   .sec-head h2::before{content:"";display:block;width:28px;height:4px;border-radius:2px;background:var(--red);margin-bottom:8px}
   .note{font-size:13.5px;color:var(--muted);margin:6px 0 12px}
   .note strong{color:var(--ink)}
@@ -88,10 +89,10 @@
   .sub-h span{font-size:12px;color:var(--muted)}
   .cols{display:flex;gap:6px}
   .cols i{font-style:normal;width:62px;text-align:center;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
-  .item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line)}
+  .item{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 16px;border-bottom:1px solid var(--line)}
   .item:last-child{border-bottom:0}
   .item .nm{font-weight:650;font-size:15.5px;font-weight:600}
-  .item .ds{font-size:13px;color:var(--muted);margin-top:2px}
+  .item .ds{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.4}
   .item .tag{display:inline-block;font-size:10.5px;font-weight:700;color:var(--red);background:var(--red-soft);
              border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:2px;text-transform:uppercase;letter-spacing:.4px}
   .prices{display:flex;gap:6px;flex:none}
@@ -123,13 +124,14 @@
   .empty.show{display:block}
 
   /* ---------- FOOTER ---------- */
-  footer{margin-top:20px;padding:28px 20px 30px;background:var(--ink);color:#EDE6DD;text-align:center}
+  footer{margin-top:20px;padding:32px 20px calc(110px + var(--safe-b));background:var(--ink);color:#EDE6DD;text-align:center}
   footer h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:26px;color:#fff}
-  footer .ph{display:block;font-size:26px;font-weight:800;color:#fff;margin:10px 0 4px}
-  footer address{font-style:normal;font-size:14.5px;opacity:.8}
-  footer .links{display:flex;justify-content:center;gap:18px;margin-top:14px;font-size:14px;font-weight:600}
+  footer .ph{display:block;font-size:26px;font-weight:800;color:#fff;margin:10px 0 10px;line-height:1.2}
+  footer address{font-style:normal;font-size:14.5px;opacity:.8;line-height:1.5}
+  footer .links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 20px;margin-top:18px;font-size:14px;font-weight:600}
+  footer .links a{padding:6px 0 2px}
   footer .links a{border-bottom:1.5px solid rgba(255,255,255,.35);padding-bottom:2px}
-  .legal{font-size:11.5px;opacity:.55;margin-top:20px;line-height:1.5;text-align:left}
+  .legal{font-size:11.5px;opacity:.55;margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);line-height:1.5;text-align:left}
   .credit{font-size:11px;opacity:.4;margin-top:18px;letter-spacing:.4px}
 
   /* ---------- BOTTOM BAR ---------- */
@@ -148,10 +150,10 @@
   .ribbon{background:var(--ink);color:#fff;text-align:center;font-size:11.5px;font-weight:700;letter-spacing:1.2px;padding:8px 10px}
   .card.locked{position:relative}
   .blur{filter:blur(5px);user-select:none;pointer-events:none;opacity:.75}
-  .ph{height:13px;border-radius:6px;background:#3a332d}
-  .ph.sm{height:10px;margin-top:7px;background:#B9AEA3}
+  .phb{height:13px;border-radius:6px;background:#3a332d}
+  .phb.sm{height:10px;margin-top:7px;background:#B9AEA3}
   .lock-over{position:absolute;inset:44px 0 0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.55))}
-  .lock-pill{display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;font-size:13.5px;font-weight:700;padding:10px 16px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+  .lock-pill{max-width:calc(100% - 32px);text-align:center;display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;font-size:13.5px;font-weight:700;padding:10px 16px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
   .lock-pill svg,.lk svg,.chip svg{width:14px;height:14px;flex:none}
   .lk{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
   .sec-head .lk svg{width:20px;height:20px;color:#B9AEA3}
@@ -160,17 +162,23 @@
   .chip.is-locked{color:var(--muted)}
   .chip.is-locked.active{color:#fff}
   .bl{filter:blur(5px);user-select:none}
-  .unlock{margin:30px 16px 6px;padding:22px 20px;border-radius:var(--radius);background:linear-gradient(140deg,var(--red),var(--red-dark));color:#fff;text-align:center}
+  .unlock{margin:34px 16px 6px;padding:22px 20px;border-radius:var(--radius);background:linear-gradient(140deg,var(--red),var(--red-dark));color:#fff;text-align:center}
   .unlock > svg{width:30px;height:30px;margin-bottom:8px}
   .unlock > b{display:block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:25px}
   .unlock p{font-size:14px;opacity:.9;margin-top:6px}
   .unlock .count{display:flex;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap}
-  .unlock .count span{background:rgba(255,255,255,.16);border-radius:10px;padding:7px 11px;font-size:12.5px}
+  .unlock .count span{background:rgba(255,255,255,.16);border-radius:10px;padding:8px 12px;font-size:12.5px;white-space:nowrap}
+  @media (max-width:359px){
+    .bar .o{display:none}
+    .hero h1{font-size:40px}
+    .btn{font-size:15px}
+    .ribbon{font-size:10.5px;letter-spacing:.8px}
+  }
 </style>
 </head>
 <body>
 
-<div class="ribbon">PREVIEW · Mobile menu concept for Crown Pizza</div>
+<div class="ribbon">PREVIEW · Menu concept for Crown Pizza</div>
 <!-- ===== HERO ===== -->
 <header class="hero">
   <svg class="badge" viewBox="0 0 200 200" aria-hidden="true">
@@ -225,21 +233,21 @@
     <h2>Crown signatures</h2>
     <div class="sig-row">
       <a class="sig-card r" href="#grinders">
-        <svg class="ic" viewBox="0 0 100 100" fill="#fff"><path d="M10 70 L18 30 L36 52 L50 20 L64 52 L82 30 L90 70 Z"/></svg>
+        <svg class="ic" viewBox="40 54 120 92" fill="#fff"><path d="M52 118 L60 88 L80 108 L100 72 L120 108 L140 88 L148 118 Q100 104 52 118 Z"/><path d="M54 126 Q100 112 146 126 L144 138 Q100 126 56 138 Z"/><circle cx="60" cy="86" r="7"/><circle cx="100" cy="68" r="8"/><circle cx="140" cy="86" r="7"/><circle cx="80" cy="99" r="5.5"/><circle cx="120" cy="99" r="5.5"/></svg>
         <small>Hot grinder</small>
         <b>Crown Special</b>
         <p class="bl">Xxxxxx xxxxxxx, xxxxx, xxxx, xxxxxxx</p>
         <div class="pr bl">$00.00 small · $00.00 large</div>
       </a>
       <a class="sig-card" href="#salads">
-        <svg class="ic" viewBox="0 0 100 100" fill="#fff"><path d="M10 70 L18 30 L36 52 L50 20 L64 52 L82 30 L90 70 Z"/></svg>
+        <svg class="ic" viewBox="40 54 120 92" fill="#fff"><path d="M52 118 L60 88 L80 108 L100 72 L120 108 L140 88 L148 118 Q100 104 52 118 Z"/><path d="M54 126 Q100 112 146 126 L144 138 Q100 126 56 138 Z"/><circle cx="60" cy="86" r="7"/><circle cx="100" cy="68" r="8"/><circle cx="140" cy="86" r="7"/><circle cx="80" cy="99" r="5.5"/><circle cx="120" cy="99" r="5.5"/></svg>
         <small>Salad</small>
         <b>The Crown Salad</b>
         <p class="bl">Xxxxxx xxxxxxx xxxxxxx xxxx xxxxx</p>
         <div class="pr bl">$00.00 small · $00.00 large</div>
       </a>
       <a class="sig-card t" href="#gourmet">
-        <svg class="ic" viewBox="0 0 100 100" fill="#fff"><path d="M10 70 L18 30 L36 52 L50 20 L64 52 L82 30 L90 70 Z"/></svg>
+        <svg class="ic" viewBox="40 54 120 92" fill="#fff"><path d="M52 118 L60 88 L80 108 L100 72 L120 108 L140 88 L148 118 Q100 104 52 118 Z"/><path d="M54 126 Q100 112 146 126 L144 138 Q100 126 56 138 Z"/><circle cx="60" cy="86" r="7"/><circle cx="100" cy="68" r="8"/><circle cx="140" cy="86" r="7"/><circle cx="80" cy="99" r="5.5"/><circle cx="120" cy="99" r="5.5"/></svg>
         <small>Gourmet pizza</small>
         <b>The Godfather</b>
         <p>Roasted red peppers, sliced sausage, sautéed onions, fresh garlic &amp; balsamic glaze</p>
@@ -282,7 +290,7 @@
     <!-- TODO: replace href with Crown Pizza's exact DoorDash store link -->
     <a class="btn btn-red" id="dd" href="https://www.doordash.com/search/store/crown%20pizza%20waterford/" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 9.3A5 5 0 0 0 18.6 6H1.4a.4.4 0 0 0-.3.7l3.1 3.1c.3.3.7.5 1.1.5h13.2a1.6 1.6 0 0 1 0 3.2H9.4a.4.4 0 0 0-.3.7l3.1 3.1c.3.3.7.5 1.1.5h3.4c4.2 0 7.3-4.5 6.3-8.5z"/></svg>
-      Order on DoorDash
+      <span><span class="o">Order on </span>DoorDash</span>
     </a>
   </div>
 </div>
@@ -343,7 +351,7 @@ MENU.forEach(sec=>{
       <p>The full version includes the complete Crown Pizza menu — every section, item and price, searchable and built for phones.</p>
       <div class="count"><span><b>13</b> sections</span><span><b>130+</b> items</span><span><b>1</b> tap to call</span></div></div>`;
   }
-  html += `<section id="${sec.id}" data-sec ${sec.locked?'data-locked':''}><div class="sec-head"><h2>${sec.title}</h2>${sec.locked?`<span class="lk">${lockSVG}</span>`:""}</div>`;
+  html += `<section id="${sec.id}" data-sec ${sec.locked?'data-locked':''}><div class="sec-head"><h2>${sec.title}</h2></div>`;
   if(sec.note) html += `<p class="note">${sec.note}</p>`;
   if(sec.banner) html += `<div class="banner red"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><span>${sec.banner}</span></div>`;
   sec.blocks.forEach(b=>{
@@ -352,7 +360,7 @@ MENU.forEach(sec=>{
       let rows = "";
       for(let k=0;k<show;k++){
         const w1 = 38+((k*37+n*13)%40), w2 = 30+((k*53+n*7)%45);
-        rows += `<div class="item"><div style="flex:1"><div class="ph" style="width:${w1}%"></div>${k%2?`<div class="ph sm" style="width:${w2}%"></div>`:""}</div>
+        rows += `<div class="item"><div style="flex:1"><div class="phb" style="width:${w1}%"></div>${k%2?`<div class="phb sm" style="width:${w2}%"></div>`:""}</div>
           <div class="prices">${Array.from({length:nc}).map(()=>`<em class="${nc>1?'':'solo'}">$00.00</em>`).join("")}</div></div>`;
       }
       html += `<div class="card locked" data-block>
@@ -411,7 +419,7 @@ function setActive(id){
 /* scroll spy */
 const secs = [...document.querySelectorAll("[data-sec]")];
 function spy(){
-  const y = 140;
+  const y = 175;
   let cur = null;
   for(const s of secs){ if(s.style.display==="none") continue; if(s.getBoundingClientRect().top - y <= 0) cur = s.id; }
   if(!cur){ const f = secs.find(s=>s.style.display!=="none"); cur = f && f.id; }
